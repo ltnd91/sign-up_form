@@ -1,0 +1,134 @@
+.container {
+    /* Aligns children side-by-side */
+    display: flex;
+    /* Default behavior, ensures row layout */
+    flex-direction: row;
+}
+
+.left_col {
+    background-image: url('images/odin-plants.avif');
+    /*by default size grew based off content
+    so had to expand size to see background image*/
+    width: 33vw;
+    height: 100vh;
+    /*original image is too big to fit
+    so image looks zoomed in and cropped
+    have to resize image so it scales to size*/
+    background-size: cover;
+    /*change color to stand out from background image*/
+    color: white;
+    display: flex;
+    flex-direction: column;
+}
+
+.right_col {
+    /*have to change size to complement left col
+    otherwise default is to grow only based on content*/
+    width: 66vw;
+    height: 100vh;
+    background-color: whitesmoke;
+
+}
+
+/*logo pops out of background banner
+not sure how to fix this*/
+.odin_logo {
+    /*adjust size of div to match picture*/
+    width: 33vw;
+    height: 17vh;
+    /*adjust position to match picture*/
+    margin-top: 30%;
+    /*change font family match pic*/
+    font-family: 'NorseBold';
+    font-size: 72px;
+    text-align: center;
+    background-color: rgba(0, 0, 0, 0.5);
+}
+
+.pic_cred {
+    /*adjust position to match picture*/
+    margin-top: auto;
+    text-align: center;
+    margin-bottom: 5%;
+}
+
+.form_header{
+    display:flex;
+    text-align: left;
+    justify-content: flex-start; /* Horizontal left */
+    align-items: flex-end;      /* Vertical bottom */
+    width: 55ch;
+    margin-left:5%;
+    height: 33vh;     /*try to make all div 33% height in right col*/
+    font-weight: bold;
+    font-size: 20px;
+}
+
+.form_footer{
+    margin-left:5%;
+    height: 33vh;
+}
+
+form{
+    height: 33vh;
+    background-color: white;
+    margin-top: 5%;
+
+}
+
+form div{
+    /*wrapper div to force items into row*/
+    display: flex;
+}
+
+form div div{
+    margin-left: 5%;
+    display: block;     /*force items into cols*/
+}
+form h3 {
+    margin-left: 5%;
+    padding-top: 5%
+}
+
+img {
+    width: 15%;
+    height: 15%;
+    object-fit: contain;
+}
+
+a {
+    /*remove default color because blends with background*/
+    color: inherit;
+}
+
+button{
+    background-color:#596D48;
+    color:white;
+    width: 28ch;
+    height: 5ch;
+    margin-top: 5%;
+}
+
+label {
+    /* Forces the label to take full width, pushing input down */
+    display: block;
+    font-size: 12px;
+    font-weight: bold;
+}
+
+input:invalid{
+     border: 1px solid red;
+}
+
+input:focus{
+     border: 1px solid blue;
+     box-shadow: 2px 2px 1px grey;
+     outline: none; /* Removes the default browser focus ring */
+}
+
+@font-face {
+    font-family: 'NorseBold';
+    /*try to use otf, but didn't work
+    so convert to woff2 and it worked*/
+    src: url('fonts/Norse-Bold.woff2') format('woff2');
+}
