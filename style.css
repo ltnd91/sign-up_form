@@ -1,134 +1,148 @@
+/* Container that holds left and right columns */
 .container {
-    /* Aligns children side-by-side */
-    display: flex;
-    /* Default behavior, ensures row layout */
+    display: flex; /* Enables flexbox layout */
+    /* Arranges children horizontally (this is actually the default) */
     flex-direction: row;
 }
 
+/* Left column (image + branding section) */
 .left_col {
+    /* Sets a background image */
     background-image: url('images/odin-plants.avif');
-    /*by default size grew based off content
-    so had to expand size to see background image*/
-    width: 33vw;
-    height: 100vh;
-    /*original image is too big to fit
-    so image looks zoomed in and cropped
-    have to resize image so it scales to size*/
+    /* By default, div size depends on content, so we explicitly set width/height */
+    width: 33vw; /* 33% of viewport width */
+    height: 100vh; /* Full viewport height */
+    /* Makes background image scale to cover entire div */
     background-size: cover;
-    /*change color to stand out from background image*/
+    /* Sets text color to white for contrast */
     color: white;
-    display: flex;
-    flex-direction: column;
+    display: flex; /* Enables flexbox */
+    flex-direction: column; /* Stacks children vertically */
 }
 
-.right_col {
-    /*have to change size to complement left col
-    otherwise default is to grow only based on content*/
-    width: 66vw;
-    height: 100vh;
-    background-color: whitesmoke;
-
-}
-
-/*logo pops out of background banner
-not sure how to fix this*/
+/* Logo container (image + ODIN text) */
 .odin_logo {
-    /*adjust size of div to match picture*/
-    width: 33vw;
-    height: 17vh;
-    /*adjust position to match picture*/
-    margin-top: 30%;
-    /*change font family match pic*/
-    font-family: 'NorseBold';
-    font-size: 72px;
-    text-align: center;
+    width: 33vw; /* Match width of left column */
+    height: 17vh; /* Set height relative to viewport */
+    margin-top: 30%; /* Pushes logo downward */
+    font-family: 'NorseBold'; /* Custom font */
+    text-align: center; /* Centers text horizontally */
+    /* Semi-transparent black background overlay */
     background-color: rgba(0, 0, 0, 0.5);
+    display: flex; /* Flexbox for centering content */
+    align-items: center; /* Vertical alignment (cross axis) */
+    justify-content: center; /* Horizontal alignment (main axis) */
+    font-size: 40px; /* Large font size */
 }
 
+/* Photo credit text at bottom */
 .pic_cred {
-    /*adjust position to match picture*/
+    /* Pushes this element to bottom of flex container */
     margin-top: auto;
-    text-align: center;
-    margin-bottom: 5%;
+    text-align: center; /* Centers text */
+    margin-bottom: 5%; /* Adds space below */
 }
 
-.form_header{
-    display:flex;
-    text-align: left;
-    justify-content: flex-start; /* Horizontal left */
-    align-items: flex-end;      /* Vertical bottom */
-    width: 55ch;
-    margin-left:5%;
-    height: 33vh;     /*try to make all div 33% height in right col*/
-    font-weight: bold;
-    font-size: 20px;
+/* Right column (form section) */
+.right_col {
+    width: 66vw; /* Takes remaining width */
+    height: 100vh; /* Full viewport height */
+    /* Light background color */
+    background-color: whitesmoke;
 }
 
-.form_footer{
-    margin-left:5%;
-    height: 33vh;
+/* Top section (intro text) */
+.form_header {
+    display: flex; /* Flex layout */
+    flex-direction: column; /* Stack text vertically */
+    text-align: left; /* Align text left */
+    justify-content: end; /* Align content to bottom (main axis) */
+    align-items: start; /* Align content to left (cross axis) */
+    width: 55ch; /* Limits width using character units */
+    margin-left: 5%; /* Adds space from left edge */
+    height: 33vh; /* Takes 1/3 of right column height */
+    font-weight: bold; /* Bold text */
+    font-size: 20px; /* Larger font */
 }
 
-form{
-    height: 33vh;
-    background-color: white;
-    margin-top: 5%;
-
+/* Middle section (form inputs) */
+.form_body {
+    height: 33vh; /* Takes 1/3 height */
+    background-color: white; /* White background */
+    display: flex; /* Flexbox layout */
+    flex-direction: column; /* Stack children vertically */
 }
 
-form div{
-    /*wrapper div to force items into row*/
-    display: flex;
+/* Bottom section (button + login text) */
+.form_footer {
+    margin-left: 5%; /* Left spacing */
+    height: 33vh; /* Takes 1/3 height */
 }
 
-form div div{
-    margin-left: 5%;
-    display: block;     /*force items into cols*/
-}
-form h3 {
-    margin-left: 5%;
-    padding-top: 5%
-}
-
-img {
-    width: 15%;
-    height: 15%;
-    object-fit: contain;
+/* Form layout */
+form {
+    display: flex; /* Flexbox */
+    flex-flow: row wrap; /* Row direction + wrap to next line */
+    gap: 1rem;/* Space between items */    
+    font-size: 1rem;/* Base font size */
+    margin-left: 5%;/* Left spacing */
 }
 
+/* Section heading */
+h3 {
+    margin-left: 5%;/* Left spacing */
+}
+
+/* Logo image */
+img {    
+    width: 20%; /* Width relative to parent */
+    height: 80%; /* Height relative to parent */
+    object-fit: contain; /* Prevents distortion (keeps aspect ratio) */
+}
+
+/* Links */
 a {
-    /*remove default color because blends with background*/
+    /* Inherit parent color instead of default blue */
     color: inherit;
 }
 
-button{
-    background-color:#596D48;
-    color:white;
-    width: 28ch;
-    height: 5ch;
-    margin-top: 5%;
+/* Button styling */
+button {
+    background-color: #596D48;/* Background color */
+    color: white;/* Text color */
+    width: 28ch;/* Width based on characters */
+    height: 5ch;/* Height based on characters */
+    margin-top: 5%;/* Space above button */
 }
 
+/* Label styling */
 label {
-    /* Forces the label to take full width, pushing input down */
-    display: block;
-    font-size: 12px;
-    font-weight: bold;
+    display: flex;/* Flex layout */
+    flex-direction: column;/* Stack label text and input */
+    font-size: 12px;/* Small font size */
+    font-weight: bold;/* Bold text */
+    /* (Commented-out alternative layout approach)
+       width: 10rem would force wrapping into columns */
 }
 
-input:invalid{
-     border: 1px solid red;
+/* Invalid input styling */
+input:invalid {
+    /* Red border when input is invalid */
+    border: 1px solid red;
 }
 
-input:focus{
-     border: 1px solid blue;
-     box-shadow: 2px 2px 1px grey;
-     outline: none; /* Removes the default browser focus ring */
+/* Focused input styling */
+input:focus {
+    border: 1px solid blue;/* Blue border when focused */
+    box-shadow: 2px 2px 1px grey;/* Subtle shadow for focus effect */
+    outline: none;/* Removes default browser outline */
 }
 
+/* Custom font definition */
 @font-face {
+    /* Name used in CSS */
     font-family: 'NorseBold';
-    /*try to use otf, but didn't work
-    so convert to woff2 and it worked*/
+
+    /* Source font file (woff2 format) */
     src: url('fonts/Norse-Bold.woff2') format('woff2');
 }
